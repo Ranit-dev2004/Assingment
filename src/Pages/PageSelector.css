@@ -1,0 +1,131 @@
+
+:root {
+  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    Helvetica, Arial, sans-serif;
+  --text-color: #111827;
+  --text-color-light: #374151;
+  --primary-blue: #0D99FF;
+  --primary-blue-light-bg: #EBF8FF; 
+  --button-yellow: #FFD84D; 
+  --button-yellow-hover: #FFCE22;
+  --border-color-light: #D1D5DB; 
+  --border-color-hover: #9CA3AF; 
+  --border-color-divider: #E5E7EB;
+  --bg-color: #FFFFFF;
+  --border-radius-main: 12px; 
+  --border-radius-inner: 6px;
+}
+
+.page-selector-container {
+  font-family: var(--font-family);
+  color: var(--text-color-light);
+  background: var(--bg-color);
+    border-radius: var(--border-radius-main);
+    padding: 1rem; 
+    width: 340px;
+  box-shadow: 0px 10px 30px -5px rgba(0, 0, 0, 0.07),
+    0px 1px 2px -1px rgba(0, 0, 0, 0.05);
+  box-sizing: border-box;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.page-item {
+  display: flex;
+  align-items: center;
+  padding: 0.625rem 0.5rem; 
+  border-radius: var(--border-radius-inner);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  user-select: none;
+  font-size: 18px;
+  color: var(--text-color);
+}
+
+.page-item:hover {
+  background-color: #f9fafb; 
+}
+
+.page-item input[type='checkbox'] {
+  display: none;
+}
+
+.custom-checkbox {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--border-color-light); 
+  border-radius: var(--border-radius-inner);
+  margin-right: 1.5rem; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  background-color: var(--bg-color); 
+  flex-shrink: 0; 
+  box-sizing: border-box; 
+  position: relative; 
+}
+
+.blue-check-icon,
+.faint-check-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 16px;
+  height: 16px;
+}
+.faint-check-icon {
+  display: none;
+}
+
+.page-item:hover input[type='checkbox']:not(:checked) + .custom-checkbox {
+  border-color: var(--border-color-hover); 
+}
+.page-item:hover input[type='checkbox']:not(:checked) + .custom-checkbox .faint-check-icon {
+  display: block;
+}
+.page-item input[type='checkbox']:checked + .custom-checkbox {
+  border-color: var(--primary-blue); 
+  background-color: var(--primary-blue-light-bg); 
+}
+
+.page-item input[type='checkbox']:checked + .custom-checkbox .faint-check-icon {
+  display: none;
+}
+
+.page-item:active .custom-checkbox {
+  transform: scale(0.92); 
+  transition: transform 0.1s ease;
+}
+
+.divider {
+  height: 1px;
+  background-color: var(--border-color-divider);
+  margin: 0.5rem 0;
+}
+
+.page-list {
+  padding-top: 0.5rem;
+}
+.done-button {
+  width: 100%;
+  padding: 0.875rem 1rem; 
+  background-color: var(--button-yellow);
+  border: none;
+  border-radius: var(--border-radius-inner); 
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-color);
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.done-button:hover {
+  background-color: var(--button-yellow-hover);
+}
+
+.done-button:active {
+  transform: scale(0.98); 
+}
